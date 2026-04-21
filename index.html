@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dönel Kesik Koni Materyali</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [["\\(", "\\)"]],
+        },
+        svg: {
+          fontCache: "global",
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"
+    ></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body class="theme-night">
+    <div class="app-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <header class="topbar">
+        <div class="brand-block">
+          <h1>Dönel Kesik Koni Materyali</h1>
+        </div>
+
+        <div class="topbar-controls">
+          <nav class="mode-switch" id="modeSwitch" aria-label="Uygulama seçimi">
+            <button class="mode-pill active" data-mode="app1">1. Uygulama</button>
+            <button class="mode-pill" data-mode="app2">2. Uygulama</button>
+            <button class="mode-pill" data-mode="app3">3. Uygulama</button>
+            <button class="mode-pill" data-mode="free">Serbest Mod</button>
+          </nav>
+
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Tema değiştir">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-thumb"></span>
+            </span>
+            <span id="themeToggleLabel">Gece Modu</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <section class="glass-card progress-card">
+            <div class="progress-heading">
+              <div>
+                <p class="eyebrow">Öğrenme Akışı</p>
+                <h2 id="progressTitle">1. Uygulama</h2>
+              </div>
+              <span id="progressFraction">1/4</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p id="progressText" class="progress-text"></p>
+          </section>
+
+          <div id="sidebarContent" class="sidebar-stack"></div>
+        </aside>
+
+        <section class="scene-panel glass-card">
+          <div class="scene-header">
+            <div>
+              <p class="eyebrow">Etkileşimli Sahne</p>
+              <h2 id="sceneTitle">Dönme ile Oluşum</h2>
+            </div>
+            <p id="sceneSubtitle" class="scene-subtitle"></p>
+          </div>
+
+          <div id="sceneMount" class="scene-mount"></div>
+          <div id="sceneOverlay" class="scene-overlay" aria-live="polite"></div>
+
+          <div id="edgeBadge" class="edge-badge">Y eksenindeki kenar: BC</div>
+
+          <button
+            id="mobileToolbarToggle"
+            class="mobile-toolbar-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="toolbar"
+          >
+            Araçlar
+          </button>
+
+          <div id="toolbar" class="toolbar" role="toolbar" aria-label="3B araç çubuğu">
+            <button class="tool-button" data-action="zoomIn" type="button" title="Yakınlaştır">
+              <span>+</span>
+              <small>Yakınlaştır</small>
+            </button>
+            <button class="tool-button" data-action="zoomOut" type="button" title="Uzaklaştır">
+              <span>-</span>
+              <small>Uzaklaştır</small>
+            </button>
+            <button class="tool-button" data-action="toggleNet" type="button" title="Açınımı göster">
+              <span></span>
+              <small>Açınımı Göster</small>
+            </button>
+            <button class="tool-button" data-action="rotate360" type="button" title="360° döndür">
+              <span>360°</span>
+              <small>360° Döndür</small>
+            </button>
+            <button class="tool-button" data-action="rotate180" type="button" title="180° döndür">
+              <span>180°</span>
+              <small>180° Döndür</small>
+            </button>
+            <button class="tool-button" data-action="cycleEdge" type="button" title="Y eksenindeki kenarı değiştir">
+              <span>BC</span>
+              <small>Kenar</small>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalRoot" class="modal-root hidden"></div>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </body>
+</html>
